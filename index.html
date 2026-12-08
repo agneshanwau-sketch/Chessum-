@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheesum – Dimsum Goreng Keju | Kemayoran, Jakarta Pusat</title>
+<meta name="description" content="Cheesum: dimsum goreng isi ayam dan keju lumer. Mulai Rp6.000. Pesan lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#a3151f; --deep:#6e0d15; --cream:#fbf1dc; --cheese:#f4b63f;
+  --orange:#e8872a; --ink:#3a1410; --paper:#fff8ea;
+  --head:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cheese);outline-offset:3px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3rem);color:var(--red);margin-bottom:.4em}
+.check{height:34px;background:
+  conic-gradient(var(--red) 25%,var(--cream) 0 50%,var(--red) 0 75%,var(--cream) 0) 0 0/68px 68px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:var(--cream)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;gap:1rem}
+.logo{font-family:var(--head);font-weight:800;font-size:1.5rem;text-decoration:none;letter-spacing:.02em}
+nav ul{display:flex;gap:1.4rem;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-weight:600}
+nav ul a:hover{color:var(--cheese)}
+.btn{display:inline-block;padding:.7em 1.4em;border-radius:99px;background:var(--cheese);color:var(--deep);font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:var(--body);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:var(--cream)}
+@media(max-width:700px){nav ul{display:none}}
+
+/* hero */
+.hero{background:var(--red);color:var(--cream);position:relative;overflow:hidden;padding:4.5rem 0 7rem;text-align:center}
+.hero .wrap{position:relative}
+.hero h1{font-weight:800;font-size:clamp(4rem,17vw,11rem);letter-spacing:-.01em;color:var(--paper);text-shadow:0 .06em 0 var(--deep)}
+.hero p.tag{font-family:var(--head);font-size:clamp(1.3rem,3.5vw,2rem);color:var(--cheese);margin-top:.2em}
+.hero p.sub{max-width:34em;margin:1rem auto 2rem;font-size:1.1rem}
+.drip{position:absolute;left:0;right:0;bottom:-1px;height:70px;fill:var(--cream)}
+.hero .btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.hero .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+
+/* about */
+section{padding:4.5rem 0}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p+p{margin-top:1em}
+.bite{background:var(--paper);border:3px solid var(--red);border-radius:28px;padding:2rem;text-align:center;transform:rotate(1.5deg)}
+.bite .big{font-family:var(--head);font-weight:800;font-size:3.4rem;color:var(--red);line-height:1}
+.bite .small{font-family:var(--head);font-size:1.5rem;color:var(--orange)}
+
+/* products */
+.products{background:var(--deep);color:var(--cream)}
+.products h2{color:var(--cheese)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem;margin-top:2rem}
+.item{background:var(--paper);color:var(--ink);border-radius:26px;padding:1.6rem;display:flex;flex-direction:column;gap:.6rem}
+.thumb{height:150px;border-radius:18px;display:grid;place-items:center;font-size:4rem;
+  background:radial-gradient(circle at 70% 30%,#ffd27a,var(--orange))}
+.item h3{font-size:1.8rem;color:var(--red)}
+.price{font-family:var(--head);font-weight:800;font-size:2.2rem;color:var(--ink)}
+.price small{font-size:1rem;font-weight:600}
+.item p{flex:1}
+.item.special{background:var(--cheese);transform:translateY(-10px);box-shadow:0 10px 0 var(--red)}
+.item.special .thumb{background:radial-gradient(circle at 30% 30%,#fff1c4,var(--orange))}
+.badge{align-self:flex-start;background:var(--red);color:var(--cream);font-family:var(--head);padding:.1em .8em;border-radius:99px;font-size:.95rem}
+
+/* strengths */
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem}
+.perk{text-align:center;padding:1rem}
+.perk .ic{font-size:2.8rem}
+.perk h3{font-size:1.3rem;color:var(--red);margin:.2em 0}
+
+/* vision */
+.vm{background:var(--paper)}
+.vm .cols{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem}
+@media(max-width:800px){.vm .cols{grid-template-columns:1fr}}
+.vm h3{font-size:1.6rem;color:var(--red);margin-bottom:.3em}
+.vm ul{padding-left:1.2em}
+.vm li{margin-bottom:.5em}
+
+/* contact */
+.contact{background:var(--red);color:var(--cream);text-align:center}
+.contact h2{color:var(--paper)}
+.info{display:grid;gap:.8rem;margin:2rem auto;max-width:520px;text-align:left}
+.info div{background:rgba(0,0,0,.2);border-radius:18px;padding:1rem 1.2rem}
+.info strong{font-family:var(--head);font-size:1.15rem;color:var(--cheese);display:block}
+footer{background:var(--deep);color:var(--cream);text-align:center;padding:1.4rem 0;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Menu utama">
+      <a class="logo" href="#top">Cheesum</a>
+      <ul>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#produk">Menu</a></li>
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <a class="btn" href="https://wa.me/6288291599415?text=Halo%20Cheesum%2C%20saya%20mau%20pesan%20dimsum." target="_blank" rel="noopener">Pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Cheesum</h1>
+      <p class="tag">Small Bite, Big Happiness!</p>
+      <p class="sub">Dimsum goreng isi ayam dan keju lumer. Renyah di luar, gurih di dalam, enak dimakan kapan saja.</p>
+      <div class="btns">
+        <a class="btn" href="#produk">Lihat menu</a>
+        <a class="btn ghost" href="https://wa.me/6288291599415?text=Halo%20Cheesum%2C%20saya%20mau%20pesan%20dimsum." target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+      </div>
+    </div>
+    <svg class="drip" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70V20c60 0 60 30 120 30s60-40 120-40 60 45 120 45 60-35 120-35 60 40 120 40 60-45 120-45 60 40 120 40 60-30 120-30 60 25 120 25v60z"/>
+    </svg>
+  </div>
+
+  <section id="tentang">
+    <div class="wrap about">
+      <div>
+        <h2>Tentang Cheesum</h2>
+        <p>Cheesum adalah brand dimsum goreng dengan isian <strong>ayam dan keju</strong> yang lezat, gurih, dan bikin nagih.</p>
+        <p>Kami hadir dengan tiga pilihan untuk menemani momen spesialmu, dari camilan sore sampai bekal acara kumpul.</p>
+      </div>
+      <div class="bite" aria-hidden="true">
+        <div class="big">Rp6.000</div>
+        <div class="small">harga mulai dari</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="check" aria-hidden="true"></div>
+
+  <section id="produk" class="products">
+    <div class="wrap">
+      <h2>Menu Kami</h2>
+      <p>Semua digoreng hangat dan penuh keju.</p>
+      <div class="grid">
+        <article class="item">
+          <div class="thumb" aria-hidden="true">🥟</div>
+          <h3>Veggie Crunch</h3>
+          <p>Dibuat dari ayam pilihan yang dipadukan dengan sayuran segar, serta keju lezat di dalamnya.</p>
+          <div class="price">Rp6.000 <small>/ pcs</small></div>
+          <a class="btn red" href="https://wa.me/6288291599415?text=Halo%20Cheesum%2C%20saya%20mau%20pesan%20Veggie%20Crunch." target="_blank" rel="noopener">Pesan Veggie Crunch</a>
+        </article>
+        <article class="item">
+          <div class="thumb" aria-hidden="true">🧀</div>
+          <h3>Cheesy Crunch</h3>
+          <p>Perpaduan ayam lembut dan keju lumer yang membuat setiap gigitan semakin nikmat.</p>
+          <div class="price">Rp6.000 <small>/ pcs</small></div>
+          <a class="btn red" href="https://wa.me/6288291599415?text=Halo%20Cheesum%2C%20saya%20mau%20pesan%20Cheesy%20Crunch." target="_blank" rel="noopener">Pesan Cheesy Crunch</a>
+        </article>
+        <article class="item special">
+          <span class="badge">Special Price</span>
+          <div class="thumb" aria-hidden="true">🥟🧀</div>
+          <h3>Veggie &amp; Cheesy</h3>
+          <p>Paket spesial dengan keju lumer, cocok untuk berbagi.</p>
+          <div class="price">Rp10.000</div>
+          <a class="btn red" href="https://wa.me/6288291599415?text=Halo%20Cheesum%2C%20saya%20mau%20pesan%20Veggie%20%26%20Cheesy." target="_blank" rel="noopener">Pesan Veggie &amp; Cheesy</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="keunggulan">
+    <div class="wrap">
+      <h2>Keunggulan Kami</h2>
+      <div class="perks">
+        <div class="perk"><div class="ic" aria-hidden="true">🧀</div><h3>Keju Melimpah</h3><p>Lumer di setiap gigitan.</p></div>
+        <div class="perk"><div class="ic" aria-hidden="true">🍗</div><h3>Daging Ayam Pilihan</h3><p>Lembut dan terjaga kualitasnya.</p></div>
+        <div class="perk"><div class="ic" aria-hidden="true">🌿</div><h3>Rasa Gurih dan Lezat</h3><p>Bikin nagih, ingin tambah lagi.</p></div>
+        <div class="perk"><div class="ic" aria-hidden="true">👨‍🍳</div><h3>Praktis dan Cocok untuk Segala Suasana</h3><p>Dari santai di rumah sampai acara.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vm">
+    <div class="wrap cols">
+      <div>
+        <h2>Visi</h2>
+        <p>Menjadi brand camilan favorit yang menghadirkan kelezatan dan kebahagiaan dalam setiap gigitan.</p>
+      </div>
+      <div>
+        <h2>Misi</h2>
+        <ul>
+          <li>Menyajikan dimsum goreng berkualitas dengan rasa terbaik.</li>
+          <li>Memberikan pengalaman kuliner yang lezat dan terjangkau.</li>
+          <li>Terus berinovasi untuk memenuhi selera pelanggan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="contact">
+    <div class="wrap">
+      <h2>Yuk, pesan sekarang!</h2>
+      <p>Pesan langsung lewat WhatsApp, kami balas secepatnya.</p>
+      <div class="info">
+        <div><strong>WhatsApp</strong><a href="https://wa.me/6288291599415" target="_blank" rel="noopener">+62 882-9159-9415</a></div>
+        <div><strong>Instagram</strong><a href="https://www.instagram.com/cheessumgoreng" target="_blank" rel="noopener">@cheessumgoreng</a></div>
+        <div><strong>Alamat</strong>Jln Sumur Batu Gg Cumi-cumi Rt 02 Rw 08 No 24, Kemayoran, Jakarta Pusat</div>
+      </div>
+      <a class="btn" href="https://wa.me/6288291599415?text=Halo%20Cheesum%2C%20saya%20mau%20pesan%20dimsum." target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<div class="check" aria-hidden="true"></div>
+<footer>© <span id="y">2026</span> Cheesum – Dimsum Goreng Keju</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
